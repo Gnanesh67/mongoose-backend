@@ -1,0 +1,23 @@
+get http://localhost:8000/user-api/users
+### post request to create user
+post http://localhost:8000/user-api/user
+Content-Type: application/json
+
+{
+    "name":"gnanesh",
+    "age":21,
+    "email":"gnaneshbommi@mail.com"
+    
+}
+###put request
+put http://localhost:8000/user-api/user
+Content-Type:application/json
+
+{
+    "_id": "699177f0ff7ae3f75b7234e1",
+    "name":"gnanesh",
+    "age":"25",
+    "email":"gnaneshbommisettyhb"
+}
+###delete reques
+delete http://localhost:8000/user-api/user/gnanesh

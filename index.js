@@ -1,0 +1,27 @@
+//create express app
+const exp = require('express')
+const app = exp()
+const userApp=require('./APIs/userApi')
+
+const mongoose=require('mongoose')
+
+//connect to db
+mongoose.connect('mongodb://localhost:27017/mongoose1')
+.then(()=>{
+    app.listen(8000,()=>console.log('server listening on port 8000....'))
+    console.log("DB connection success")
+})
+.catch(err=>{
+    console.log("err in db connection",err)
+
+})
+
+//if path start with user-api,send req to userApp
+app.use('/user-api',userApp)
+
+
+
+//error handling middleware
+app.use((err,req,res,next)=>{
+    res.send({message:"error has occured",payload:err.message})
+})
